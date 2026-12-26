@@ -1,0 +1,22 @@
+services:
+  sub-translator:
+    build: .
+    container_name: sub-translator
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8890}:8890"
+    environment:
+      - WEB_PORT=8890
+      - TZ=${TZ:-Asia/Taipei}
+      - OCR_API_KEY=${OCR_API_KEY:-}
+      - SUB_API_KEY=${SUB_API_KEY:-}
+      - TG_BOT_TOKEN=${TG_BOT_TOKEN:-}
+      - TG_CHAT_ID=${TG_CHAT_ID:-}
+    volumes:
+      # Change ./media to your actual video library path (read-write so .ass/.srt saves next to videos)
+      - ./media:/media
+      - ./config.yaml:/app/config.yaml
+      - ./work:/app/work
+      - ./models:/app/models:ro
+    cpu_shares: 256
+    mem_limit: 512m

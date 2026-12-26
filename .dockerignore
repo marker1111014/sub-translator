@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+work
+.env
+*.mp4
+*.mkv
+*.webm
+*.srt
+*.jpg
+*.png

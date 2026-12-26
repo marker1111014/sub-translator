@@ -1,0 +1,66 @@
+api:
+  base_url: "https://api.example.com/v1"
+  api_key_env: "SUB_API_KEY"
+  ocr_base_url: "https://api.example.com/v1"
+  ocr_api_key_env: "OCR_API_KEY"
+  ocr_model: "your-vision-ocr-model"
+  translate_model: "your-translate-model"
+  timeout_sec: 120
+  max_retries: 3
+  temperature: 0.1
+  max_tokens: 2048
+  min_request_interval_sec: 3.1
+  auto_wait_quota_reset: true
+  quota_wait_hours: 24
+  extra_headers: {}
+
+extract:
+  fps: 1.5
+  roi:
+    x: 0.0
+    y: 0.0
+    w: 1.0
+    h: 1.0
+  diff_threshold: 16.0
+  min_duration_sec: 0.35
+  max_segment_sec: 2.5
+  max_frame_width: 1920
+  max_frame_height: 1080
+  jpeg_quality: 92
+
+ocr:
+  batch_size: 1
+  layout: auto
+  label_width: 100
+  row_gap: 6
+  allowed_colors: ""
+
+translate:
+  target_language: 繁體中文（台灣常用語）
+  chunk_size: 20
+  context_window: 5
+  build_glossary: true
+  keep_speaker_tags: false
+  polish: true
+  filter_filler_lines: true
+  style_note: 忠實自然、口語流暢，保留角色語氣與敬語/親疏差異；請依 [左]/[中]/[右] 位置標籤區分不同說話者，維持各自口吻與人稱一致。
+
+output:
+  format: "ass"              # "ass" (default, supports Top/Bottom speaker layout) or "srt"
+  layout_mode: "position"    # "position" = voiced speaker Top / unvoiced Bottom; "color" = single bottom colorized
+  colorize: false
+  work_dir: ./work
+  bilingual: false
+  clean_frames_after: false
+  dedup_persistent_lines: true
+  fuzzy_similarity: 0.62
+
+notify:
+  telegram_enabled: false
+
+audio:
+  enabled: false             # Set true after placing local ReazonSpeech INT8 model in ./models/reazonspeech-ja-en-int8
+  provider: "local_reazonspeech"
+  model_dir: "/app/models/reazonspeech-ja-en-int8"
+  num_threads: 2
+  chunk_sec: 12

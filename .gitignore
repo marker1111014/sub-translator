@@ -1,0 +1,21 @@
+# Secrets & local runtime state
+.env
+work/
+config.yaml
+models/
+
+# Subtitle / media artifacts
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+*.m4v
+*.ass
+*.srt
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
